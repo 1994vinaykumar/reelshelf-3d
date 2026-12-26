@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReelShelf 3D · Model library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101819;color:#eef2ed;font:15px/1.45 system-ui,sans-serif}
+main{display:grid;grid-template-columns:clamp(300px,31vw,450px) 1fr;height:100dvh}
+aside,section{min-height:0;min-width:0;display:flex;flex-direction:column}
+aside{border-right:1px solid #384444;padding:24px 18px 0}
+header{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;letter-spacing:-1px}
+header b{color:#102522;background:#c1f99f;border-radius:8px;padding:4px 8px;font-size:17px;letter-spacing:0}
+small,#totals,#matches{color:#a3b6b1;font-size:13px}
+#totals{margin:7px 0 20px}#matches{margin:16px 0 8px;font-variant-numeric:tabular-nums}
+input,button,select,a{font:inherit;color:inherit;background:#1b2728;border:1px solid #384446;border-radius:9px;padding:11px;min-width:0}
+a{display:inline-block;text-decoration:none}button,a,select{cursor:pointer}button:hover,a:hover{background:#32443f}
+input::placeholder{color:#acbbb8}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #b5e693}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row select{flex:1}
+#results{overflow:auto;flex:1;scrollbar-color:#425350 transparent;padding-bottom:18px}
+#results button{display:block;width:100%;text-align:left;margin:3px 0;border-color:transparent;background:none}
+#results button:hover{background:#1d2b2b}#results button.on{background:#283d35;border-color:#70917a;color:#d4ffbf}
+#results small{display:block;overflow-wrap:anywhere}#results strong{font-weight:550;text-transform:capitalize}
+i{float:right;font:12px system-ui;color:#b8ea99}
+#view{position:relative;min-height:0;flex:1;overflow:hidden;background:radial-gradient(ellipse at 52% 42%,#f9f8f3,#c6d5cf);color:#243932}
+#view canvas{display:block;width:100%;height:100%;cursor:grab}
+#hint,#status{position:absolute;left:20px;bottom:18px;font-size:13px;pointer-events:none}
+#status{top:18px;bottom:auto;font-weight:600}
+footer{padding:22px 26px 26px}h1{margin:2px 0 4px;font-size:clamp(21px,2.5vw,32px);text-transform:capitalize;overflow-wrap:anywhere}
+#asset{font:13px monospace;color:#aec4bd;overflow-wrap:anywhere}.row.tools{margin-top:16px}
+#copy{background:#c1f99f;color:#112b1c;font-weight:600}#pack{margin:8px 0}#kind{max-width:45%}
+button:disabled{opacity:.5;cursor:default}
+@media(max-width:720px){main{display:flex;flex-direction:column;height:auto}aside{height:42dvh;padding:12px}section{height:65dvh}#totals{margin:3px 0 10px}footer{padding:12px}#matches{margin-top:6px}button,a,input,select{padding:8px}}
+</style></head><body>
+<main><aside><header>ReelShelf <b>3D</b></header>
+<div id="totals"></div>
+<input type="search" id="q" aria-label="Search" placeholder="Find a model or action…">
+<div class="row"><select id="pack" aria-label="Asset pack"><option value="">All packs</option></select>
+<select id="kind" aria-label="File type"><option value="">All types</option><option value="animated">Animated</option><option value="model">Models</option><option value="motion">Motion</option><option value="fbx">FBX</option></select></div>
+<div id="matches"></div><div id="results"></div>
+</aside><section><div id="view"><div id="status" role="status">Loading preview…</div><div id="hint">Drag to orbit · Scroll to zoom</div></div>
+<footer><small id="meta"></small><h1 id="title"></h1><div id="asset"></div>
+<div class="row tools"><select id="clip" aria-label="Animation"></select><button id="play">Pause</button><button id="reset">Reset view</button><button id="copy">Copy ID</button><a id="file" download>Save model</a><a id="source" target="_blank" rel="noopener">Source ↗</a></div></footer>
+</section></main><script src="gallery/index.js"></script><script src="gallery/viewer.js"></script></body></html>
