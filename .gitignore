@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+node_modules/
+library.path
+.env*
+.venv/
+demo/shot.mjs
+demo/render
+demo/*.bin
+demo/*.mp4
+demo/*.wav
+demo/cuts.txt

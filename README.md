@@ -2,11 +2,26 @@
 
 Reuse a cast, props and animation clips across narrated videos. Search a local library, stage only the models you need and play their animations at specific timestamps in Three.js.
 
+[![One Fox. Three Worlds. An animated fox races through a forest, across a harbour and into orbit.](demo/preview.webp)](https://github.com/1994vinaykumar/reelshelf-3d/releases/download/v1.0.0/ReelShelf-3D-Demo.mp4)
+
+**[Download the film with sound · 30s · 1080p](https://github.com/1994vinaykumar/reelshelf-3d/releases/download/v1.0.0/ReelShelf-3D-Demo.mp4)** · [Explore the 22 models offline](https://github.com/1994vinaykumar/reelshelf-3d/releases/download/v1.0.0/ReelShelf-3D-Viewer.zip) · [Rebuild the film](demo/README.md)
+
+## Try the fox
+
+Unzip the viewer and open **Browse-ReelShelf.html** in a WebGL 2 browser. Select **animal fox** and switch from **idle** to **run**, **jump** or **wave**. Drag to change the camera angle.
+
+With a checkout and Python 3.9+, you can also search the included sample straight away.
+
+```sh
+python3 shelf.py --root demo/assets verify
+python3 shelf.py --root demo/assets find fox --clip run
+```
+
+## Build a larger library
+
 A full import of the 60 pinned packs produced **5,710 distinct files** during testing. That included 5,696 GLB models, 10 motion files and four FBX files. Of those models, 188 contained animations. The 173 distinct clip names include poses and naming variants. Identical files share a catalogue entry while each original pack keeps its own skins and licence.
 
-## Quick start
-
-Requires Python 3.9 or newer. Download any of the archives linked in [packs.json](packs.json) from [Kenney](https://kenney.nl/assets/category:3D) or [KayKit](https://github.com/KayKit-Game-Assets). Keep their original names. For KayKit choose Code → Download ZIP. Each archive is pinned to a SHA-256 digest. Check the new licence and source before updating any digest.
+Download any of the archives linked in [packs.json](packs.json) from [Kenney](https://kenney.nl/assets/category:3D) or [KayKit](https://github.com/KayKit-Game-Assets). Keep their original names. For KayKit choose Code → Download ZIP. Each archive is pinned to a SHA-256 digest. Check the new licence and source before updating any digest.
 
 ```sh
 python3 shelf.py import ~/Downloads
@@ -52,8 +67,8 @@ Use the clip option with an exact embedded clip name. The helper fits the initia
 
 ## Checks
 
-Run `python3 -m unittest -v` for the offline importer tests. Run `python3 shelf.py verify` to check local checksums, pack records, embedded buffers, image references and animation channel targets. Review contact, texture appearance and animation timing in the shot itself.
+Run `python3 -m unittest -v` for the offline importer and demo tests. Run `python3 shelf.py verify` to check local checksums, pack records, embedded buffers, image references and animation channel targets. Review contact, texture appearance and animation timing in the shot itself.
 
 ## Rights
 
-The code is MIT licensed. The repository contains no model archives or textures. The referenced packs carry their own CC0 notices. Check source and licence records for each addition to your library. No artist endorsement is implied.
+The code is MIT licensed. The demo includes 22 CC0 models by [Kenney](https://kenney.nl/), with source records and licences in [demo/assets/packs](demo/assets/packs). The referenced packs carry their own CC0 notices. Check source and licence records for each addition to your library. No artist endorsement is implied.
