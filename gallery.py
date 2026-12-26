@@ -17,7 +17,8 @@ subprocess.run([str(build),str(here/'viewer.js'),'--bundle','--minify',
                 '--outfile='+str(target/'viewer.js')],check=True)
 shelf.write(target/'Three-LICENSE.txt',(lib/'LICENSE').read_bytes())
 groups = {}
-for r in rows:
+variants = (item for row in rows for item in [row] + row.get('aliases', []))
+for r in variants:
     if r['kind']!='fbx':
         data = shelf.checked(root,r).read_bytes()
         groups.setdefault(r['pack'],{})[r['id']] = base64.b64encode(data).decode()
